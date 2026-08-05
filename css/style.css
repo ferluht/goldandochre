@@ -247,3 +247,58 @@ body {
   z-index: 2;
   text-shadow: 0 0 3px var(--panel), 0 0 3px var(--panel);
 }
+
+/* ---------- mobile layout ---------- */
+@media (max-width: 768px) {
+  #topbar {
+    padding: 8px 10px;
+    gap: 8px;
+  }
+  #topbar h1 { font-size: 16px; }
+
+  /* Each control group becomes its own full-width row instead of a tight
+     single-line toolbar — the desktop layout has room to keep everything
+     inline, a phone doesn't. */
+  .mode-toggle { flex: 1 1 100%; min-width: 0; }
+  .mode-btn {
+    flex: 1;
+    /* Flex items default to min-width:auto, which refuses to shrink below
+       the content's un-wrapped width — explicit min-width:0 plus
+       white-space:normal lets the button text wrap instead of forcing the
+       button (and its container) wider than available space. */
+    min-width: 0;
+    text-align: center;
+    padding: 8px 4px;
+    font-size: 12.5px;
+    white-space: normal;
+    line-height: 1.25;
+  }
+
+  #search-form { flex: 1 1 100%; max-width: none; }
+  /* 16px prevents iOS Safari's automatic zoom-on-focus for inputs under 16px. */
+  #search-input { font-size: 16px; padding: 8px 10px; }
+
+  /* Map + sidebar stack instead of sitting side by side — the sidebar gets
+     a bounded height and scrolls internally so the map stays visible
+     without the whole page needing to scroll past it. */
+  #main { flex-direction: column; }
+  #map { flex: 0 0 42vh; min-height: 220px; }
+  #sidebar {
+    width: 100%;
+    flex: 1;
+    min-height: 0;
+    border-left: none;
+    border-top: 1px solid var(--border);
+  }
+
+  .chart { height: 76px; }
+
+  #timeline-panel { padding: 8px 10px 0; }
+  #timeline-header { gap: 6px; }
+  #timeline-header .sub { font-size: 11px; }
+  /* Touch targets under ~40px are hard to tap reliably. */
+  #timeline-zoom-controls button { width: 32px; height: 32px; font-size: 16px; }
+
+  .pin-header { flex-wrap: wrap; }
+  .timeline-toggle-btn, .remove-pin-btn { padding: 6px 10px; font-size: 12px; }
+}

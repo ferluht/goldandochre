@@ -51,6 +51,16 @@
     statusText.textContent = msg;
   }
 
+  const isMobileLayout = () => window.matchMedia("(max-width: 768px)").matches;
+  // On the mobile stacked layout the sidebar sits below the map instead of
+  // beside it, so selecting a pin wouldn't otherwise show any visible
+  // feedback above the fold.
+  function scrollSidebarIntoViewOnMobile() {
+    if (isMobileLayout()) {
+      document.getElementById("sidebar").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }
+
   function pinKey(lat, lon) {
     return `${lat.toFixed(3)},${lon.toFixed(3)}`;
   }
@@ -304,6 +314,7 @@
     sidebarEmpty.classList.add("hidden");
     sidebarContent.classList.remove("hidden");
     sidebarContent.innerHTML = `<div class="sub">Loading…</div>`;
+    scrollSidebarIntoViewOnMobile();
 
     try {
       await ensurePrediction(pin);
@@ -338,6 +349,7 @@
     sidebarEmpty.classList.add("hidden");
     sidebarContent.classList.remove("hidden");
     sidebarContent.innerHTML = `<div class="card"><h2>Not applicable here</h2><div class="sub">${msg}</div></div>`;
+    scrollSidebarIntoViewOnMobile();
   }
 
   function fmtDate(d) {
