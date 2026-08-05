@@ -1,13 +1,19 @@
 (() => {
   const map = L.map("map", { worldCopyJump: true }).setView([42.5, 44.5], 7); // Caucasus
-  // Wikimedia's "osm-intl" tiles support a `lang=en` override that forces
-  // English labels everywhere (falling back to a transliteration where no
-  // English name is tagged in OSM) — useful for a region like the Caucasus
-  // with Georgian/Armenian/Cyrillic place names. Single host, no {s} subdomain
-  // sharding (Wikimedia doesn't serve this on subdomains).
-  L.tileLayer("https://maps.wikimedia.org/osm-intl/{z}/{x}/{y}.png?lang=en", {
-    attribution: "&copy; OpenStreetMap contributors, style by Wikimedia",
-    maxZoom: 18,
+  // Switched from Wikimedia's "osm-intl" (which supported forced English
+  // labels via lang=en) to standard OSM tiles after confirming Wikimedia
+  // permanently rejects any tile not already popular/cached on its edge for
+  // third-party referers/UAs — not a rate limit that pacing could work
+  // around (verified: the same single uncached tile 403'd on 8/8 repeated
+  // sequential requests with delays). Matched the grey-tile bug reported
+  // after deploying, since a real user's pans/zooms are mostly cache misses.
+  // tile.openstreetmap.org — the tile service OSM actually sanctions for
+  // reasonable-traffic third-party use — passed a 20-request burst 20/20.
+  // Trade-off accepted: place labels revert to local script (no lang=en
+  // equivalent here); only major cities render in English.
+  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    attribution: "&copy; OpenStreetMap contributors",
+    maxZoom: 19,
   }).addTo(map);
   // Drop Leaflet's own branding prefix from the attribution control;
   // the actual required map-data attribution above is untouched.

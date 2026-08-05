@@ -3,13 +3,12 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<!-- Wikimedia's map tile server rejects requests whose Referer header is a
-     third-party production domain (verified: 403 for a github.io referer,
-     200 with no referer at all) — presumably to block exactly this kind of
-     external hotlinking. Suppressing Referer site-wide fixes tile loading.
-     This only affects the Referer header, not Origin, so it doesn't touch
-     the Open-Meteo/Nominatim CORS calls elsewhere in the app (those check
-     Origin, which browsers still send regardless of this policy). -->
+<!-- Originally a required workaround for Wikimedia's map tiles (which
+     rejected third-party production Referers); no longer strictly needed
+     since the tile source switched to tile.openstreetmap.org, but kept as a
+     harmless privacy default. Only affects the Referer header, not Origin,
+     so it doesn't touch the Open-Meteo/Nominatim CORS calls elsewhere in
+     the app (those check Origin, which browsers still send regardless). -->
 <meta name="referrer" content="no-referrer" />
 <title>Gold &amp; Ochre — Fall Foliage Predictor</title>
 <meta name="description" content="Interactive map predicting fall-foliage peak-color timing across the Northern Hemisphere temperate zone — long-term seasonal outlook plus a real 14-day forecast." />
