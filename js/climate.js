@@ -66,12 +66,20 @@ const Climate = (() => {
     return json;
   }
 
-  // 0.1° ≈ 11km — plenty of precision for climatology/forecast grids and a
-  // big win for cache-hit rate on repeated nearby clicks.
+  // Was 0.1° (~11km) — too coarse for mountainous terrain: confirmed a real
+  // case (Dilijan, Armenia) where 0.1° rounding shifted the query onto a
+  // different Open-Meteo grid cell entirely, returning elevation 2469m
+  // instead of 1267m for the exact coordinate, a ~1200m error that also
+  // silently corrupts the temperature data feeding predictions, not just
+  // the displayed elevation. Open-Meteo's own model grid is ~0.0625°
+  // (~7km, empirically confirmed by comparing query vs. returned lat/lon) —
+  // 0.01° (~1.1km) stays well inside a single grid cell for virtually all
+  // clicks, so it keeps most of the cache-hit benefit for repeated/nearby
+  // clicks without risking a different underlying data point.
   function joinCoords(points) {
     return {
-      lat: points.map((p) => p.lat.toFixed(1)).join(","),
-      lon: points.map((p) => p.lon.toFixed(1)).join(","),
+      lat: points.map((p) => p.lat.toFixed(2)).join(","),
+      lon: points.map((p) => p.lon.toFixed(2)).join(","),
     };
   }
 
