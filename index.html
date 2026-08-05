@@ -16,22 +16,23 @@
 
 <link rel="icon" href="favicon.svg" type="image/svg+xml" />
 
-<!-- Open Graph / Twitter card preview. og-image.svg is hand-built (no image-
-     generation tool available) — renders fine in link previews that just
-     display whatever image they fetch (iMessage, Slack, Discord), but
-     Twitter/X's card renderer specifically requires PNG/JPG and will not
-     show an SVG preview image. -->
+<!-- Open Graph / Twitter card preview. og-image.png is rendered from
+     og-image.svg via headless Chrome (no dedicated image-gen tool available)
+     since most link-preview crawlers — Telegram, Twitter/X, and others —
+     require a raster image and won't render SVG for og:image. Keep the two
+     files in sync: edit og-image.svg, then re-render the PNG. -->
 <meta property="og:type" content="website" />
 <meta property="og:title" content="Gold &amp; Ochre — Fall Foliage Predictor" />
 <meta property="og:description" content="Interactive map predicting fall-foliage peak-color timing across the Northern Hemisphere temperate zone — long-term seasonal outlook plus a real 14-day forecast." />
 <meta property="og:url" content="https://ferluht.github.io/goldandochre/" />
-<meta property="og:image" content="https://ferluht.github.io/goldandochre/og-image.svg" />
-<meta property="og:image:type" content="image/svg+xml" />
+<meta property="og:image" content="https://ferluht.github.io/goldandochre/og-image.png" />
+<meta property="og:image:type" content="image/png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
-<meta name="twitter:card" content="summary" />
+<meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Gold &amp; Ochre — Fall Foliage Predictor" />
 <meta name="twitter:description" content="Interactive map predicting fall-foliage peak-color timing across the Northern Hemisphere temperate zone." />
+<meta name="twitter:image" content="https://ferluht.github.io/goldandochre/og-image.png" />
 
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 <link rel="stylesheet" href="css/style.css" />
