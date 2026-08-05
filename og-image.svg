@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1d1916"/>
+      <stop offset="100%" stop-color="#14110f"/>
+    </linearGradient>
+    <linearGradient id="scale" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#3a7d3a"/>
+      <stop offset="35%" stop-color="#c9a227"/>
+      <stop offset="60%" stop-color="#d9761b"/>
+      <stop offset="82%" stop-color="#b5381f"/>
+      <stop offset="100%" stop-color="#5a3320"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#bg)"/>
+
+  <!-- decorative faint leaves -->
+  <text x="980" y="180" font-size="260" opacity="0.10">🍁</text>
+  <text x="60" y="600" font-size="180" opacity="0.08">🍂</text>
+
+  <text x="90" y="270" font-size="150">🍁</text>
+
+  <text x="260" y="300" font-family="-apple-system, Helvetica, Arial, sans-serif" font-size="84" font-weight="700" fill="#f1ece3">Gold &amp; Ochre</text>
+  <text x="262" y="360" font-family="-apple-system, Helvetica, Arial, sans-serif" font-size="34" fill="#c9a227" font-weight="600">Fall Foliage Predictor</text>
+  <text x="262" y="410" font-family="-apple-system, Helvetica, Arial, sans-serif" font-size="26" fill="#a89f92">Interactive map · long-term outlook &amp; 14-day forecast</text>
+
+  <rect x="262" y="460" width="680" height="14" rx="7" fill="url(#scale)"/>
+  <text x="262" y="510" font-family="-apple-system, Helvetica, Arial, sans-serif" font-size="20" fill="#a89f92">green → gold → orange → red, by predicted peak timing</text>
+</svg>
