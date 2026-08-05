@@ -3,6 +3,14 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<!-- Wikimedia's map tile server rejects requests whose Referer header is a
+     third-party production domain (verified: 403 for a github.io referer,
+     200 with no referer at all) — presumably to block exactly this kind of
+     external hotlinking. Suppressing Referer site-wide fixes tile loading.
+     This only affects the Referer header, not Origin, so it doesn't touch
+     the Open-Meteo/Nominatim CORS calls elsewhere in the app (those check
+     Origin, which browsers still send regardless of this policy). -->
+<meta name="referrer" content="no-referrer" />
 <title>Gold &amp; Ochre — Fall Foliage Predictor</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 <link rel="stylesheet" href="css/style.css" />
